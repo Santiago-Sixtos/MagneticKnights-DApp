@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagneticKnight - NFT Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"
+        type="application/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <!-- Encabezado de la pagina web -->
+    <header class="encabezado">
+        <div class="contenido-encabezado">
+
+            <nav class="nav-left">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#" id="btnAbrirModal">Agregar nuevo NFT</a></li>
+                    <li><a href="#" id="btnLiberarFondos">Liberar fondos</a></li>
+                    <li><a href="#" id="btnVerFondos">Ver fondos</a></li>
+                </ul>
+            </nav>
+
+            <div class="logo">
+                <img src="images/MagnetickNights-Logo.png" alt="Logo_MagneticKnight_NFT">
+            </div>
+
+            <div class="nav-right">
+                <div class="wallet-header">
+                    <button id="connectWalletHeader">Conectar Metamask</button>
+                    <p id="walletAddress"></p>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Contenido de main -->
+    <main>
+        <section class="seccion-catalogo">
+            <div class="contenido-main">
+                <h1 class="titulo">MagneticKnight (NFT's)</h1>
+
+                <!-- Barra de filtrado -->
+                <div class="barra-filtrado">
+                    <div class="filtrado-izquierdo">
+                        <span>Filtrar: </span>
+                        <select name="disponible" id="disponible">
+                            <option value="todo">Disponibilidad</option>
+                            <option value="todo">Agotado</option>
+                        </select>
+                    </div>
+                    <div class="filtrado-derecho">
+                        <span>Ordenar por: </span>
+                        <select name="ordenar" id="ordenar">
+                            <option value="default">Seleccionar</option>
+                            <option value="mas-venta">Mas vendidos</option>
+                            <option value="asc">Ascendente</option>
+                            <option value="desc">Descendente</option>
+                            <option value="precio-asc">Precio: Menor a mayor</option>
+                            <option value="precio-desc">Precio: Mayor a menor</option>
+                            <option value="recientes">Mas recientes</option>
+                            <option value="antiguos">Mas antiguo</option>
+                        </select>
+                        <span class="productos-cuenta" id="contador-productos">9 productos</span>
+                    </div>
+                </div>
+
+                <!-- Productos -->
+                <div class="productos-grid" id="contenedor-productos">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seccion de las reviews -->
+        <section class="seccion-reviews">
+            <div class="contenido-review">
+                <h2 class="seccion-titulo">LO QUE DICE LA COMUNIDAD</h2>
+
+                <div class="review-grid">
+                    <article class="review-card">
+                        <div class="review-imagen">
+                            <img src="images/MagneticKnights-NFT-Jin_Iron.png" alt="Primer review">
+                        </div>
+                        <div class="review-contenido">
+                            <div class="estrelas">★★★★★</div>
+                            <h4>"¡El arte es brutal!"</h4>
+                            <p>"Llevaba esperando este lanzamiento semanas. El detalle en las armaduras es increíble.
+                                ¡HODL hasta la luna!"</p>
+                            <span class="autor">@CaballeroCrypto_99</span>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-imagen">
+                            <img src="images/MagneticKnights-NFT-GuerroEspartano.png" alt="Segundo review">
+                        </div>
+                        <div class="review-contenido">
+                            <div class="estrelas">★★★★★</div>
+                            <h4>"Minting súper suave"</h4>
+                            <p>"La interfaz es muy limpia y rápida. Conecté mi MetaMask y en 3 segundos ya tenía mi NFT.
+                                Gran trabajo dev."</p>
+                            <span class="autor">0xDeveloperEth</span>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-imagen">
+                            <img src="images/MagneticKnights-NFT-Montaña_Negra_Yue.png" alt="Tercer review">
+                        </div>
+                        <div class="review-contenido">
+                            <div class="estrelas">★★★★★</div>
+                            <h4>"Proyecto con futuro"</h4>
+                            <p>"Me encanta que sea en Sepolia para probar sin riesgo. Definitivamente estaré atento a la
+                                Mainnet."</p>
+                            <span class="autor">LadyBlockchain</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer de la pagina -->
+    <footer class="footer-principal">
+        <div class="contenido-footer">
+            <div class="pagos-icons">
+                <i class="fa-brands fa-ethereum"></i>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://sepolia.etherscan.io/" id="linkContract" target="_blank">Ver Contrato (Sepolia)</a>
+                <a href="pages/terminos.html">Términos y Riesgos</a>
+                <a href="https://github.com/Santiago-Sixtos" target="_blank">Código Fuente</a>
+            </div>
+
+            <div class="copyright">
+                &copy; 2025, MagneticKnights.
+            </div>
+        </div>
+    </footer>
+
+    <div id="modalNFT" class="modal-overlay" style="display: none;">
+
+        <div class="modal-content">
+            <span class="close-btn" id="btnCerrarModal">&times;</span>
+
+            <h2>Crear Nuevo NFT</h2>
+
+            <form id="formMint">
+                <div class="input-group">
+                    <label>Nombre del NFT</label>
+                    <input type="text" id="nftName" placeholder="Ej. CryptoPunk #1" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Imagen del NFT</label>
+                    <input type="file" id="nftFile" accept="image/*" required>
+                    <img id="previewImg" style="display:none; width: 100%; margin-top: 10px; border-radius: 8px;">
+                </div>
+
+                <button type="submit" class="btn-mint">MINT NFT</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js?v=2"></script>
+</body>
+
+</html>
